@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+    body{
+      background-color:grey;
+    }
+    .title {
+      font-size:35px;
+      font-family:algerian;
+      text-transform:UPPERCASE;
+      text-align:center;
+      justify-content:center;
+      font-display:swap;
+      font-weight:bold;
+      text-shadow: 0 0 5px #1877f2,
+      0  0  10px #1877f2,
+      0  0  20px #1877f2,
+      0  0  40px #1877f2;
+                   
+
+
+    }
+    .details {
+      font-size:25px;
+      font-family:cursive;
+      font-weight:bold;
+      text-transform:UPPERCASE;
+      text-align:left;
+      color:cadetblue;
+      text-shadow:
+      0  0   5px  #1877f2,
+      0  0  10px  #1877f2,
+      0  0  20px   #1877f2,
+      0  0  40px   #1877f2;
+
+
+    }
+    </style>
+    <title>Biography Login</title>
+  </head>
+  <body>
+    <fieldset class="dabba">
+      <h1 align="center" id="mainheading" class="title" glow">
+        the nabeel's first biography
+      </h1>
+
+      <h2 align="left" id="second-heading" class="details">
+        if you want to access this biography you first need to login on this page
+      </h2>
+
+      <div class="box">
+        <h1 align="center" id="login-page-main-heading" class="topics">LOGIN</h1>
+
+        <p align="center">
+          <input type="text" id="text" class="USERNAME" placeholder="USERNAME" />
+        </p>
+        <p align="center">
+          <input type="text" id="email" class="email" placeholder="EMAIL" />
+        </p>
+        <p align="center">
+          <input type="password" id="password" class="password" placeholder="PASSWORD" />
+        </p>
+
+        <p align="center">
+          <button type="button" onclick="login()">SUBMIT</button>
+        </p>
+
+        <p id="result" align="center"></p>
+      </div>
+    </fieldset>
+
+    <script src="script.js">
+    function login()=
+    let email =
+    document.getElementById("email").value.trim();
+    let password=
+    let pass = document.getElementById("password").value;
+  let result = document.getElementById("result");
+
+  if (email === "admin@gmail.com" && pass === "123456") {
+    result.innerHTML = "ACCESS GRANTED";
+    result.style.color = "lime";
+
+    setTimeout(() => {
+      window.location.href = "welcome.html";
+    }, 1000);
+  } else {
+    result.innerHTML = "ACCESS DENIED";
+    result.style.color = "red";
+  }
+}
+
+    </script>
+  </body>
+</htm

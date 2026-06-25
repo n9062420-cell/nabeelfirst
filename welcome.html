@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Future Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(
+-45deg,
+#0f172a,
+#1e293b,
+#0f172a,
+#312e81
+);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+overflow:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.dashboard{
+width:90%;
+max-width:1000px;
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:
+0 0 30px rgba(0,255,255,.3),
+0 0 60px rgba(0,255,255,.1);
+}
+
+h1{
+text-align:center;
+color:white;
+margin-bottom:20px;
+}
+
+.clock{
+text-align:center;
+font-size:2rem;
+color:cyan;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+padding:20px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+transition:.4s;
+color:white;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 0 25px cyan;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+outline:none;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+background:linear-gradient(45deg,cyan,dodgerblue);
+transition:.2s;
+box-shadow:0 8px 0 #0066aa;
+}
+
+button:active{
+transform:translateY(8px);
+box-shadow:none;
+}
+
+.progress{
+width:100%;
+height:20px;
+background:#111;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,cyan,lime);
+transition:2s;
+}
+
+.result{
+margin-top:15px;
+color:lime;
+font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+<h1>ULTIMATE AI DASHBOARD</h1>
+
+<div class="clock" id="clock">00:00:00</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Login System</h2>
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="password"
+placeholder="Password">
+
+<button onclick="login()">
+LOGIN
+</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Skill Progress</h2>
+
+<p>HTML</p>
+<div class="progress">
+<div class="bar" id="htmlBar"></div>
+</div>
+
+<p>CSS</p>
+<div class="progress">
+<div class="bar" id="cssBar"></div>
+</div>
+
+<p>JavaScript</p>
+<div class="progress">
+<div class="bar" id="jsBar"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>System Info</h2>
+
+<p id="browser"></p>
+<p id="platform"></p>
+<p id="language"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function updateClock(){
+
+let now = new Date();
+
+let time =
+now.toLocaleTimeString();
+
+document.getElementById("clock")
+.textContent = time;
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+function login(){
+
+let email =
+document.getElementById("email").value.trim();
+
+let pass =
+document.getElementById("password").value;
+
+let result =
+document.getElementById("result");
+
+if(email === "" || pass === ""){
+result.innerHTML =
+"⚠ Please fill all fields";
+result.style.color = "orange";
+return;
+}
+
+if(
+email === "admin@gmail.com" &&
+pass === "123456"
+){
+
+result.innerHTML =
+"✅ ACCESS GRANTED";
+result.style.color = "lime";
+
+/* Redirect to another page */
+setTimeout(()=>{
+window.location.href = "page1.html";
+},1000);
+
+}
+else{
+
+result.innerHTML =
+"❌ ACCESS DENIED";
+result.style.color = "red";
+
+}
+
+}
+
+</body>
+</html>
