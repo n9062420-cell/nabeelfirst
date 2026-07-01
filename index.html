@@ -19,10 +19,8 @@
       0  0  10px #1877f2,
       0  0  20px #1877f2,
       0  0  40px #1877f2;
-                   
-
-
-    }
+      }
+      .title hover
     .details {
       font-size:25px;
       font-family:cursive;
@@ -38,17 +36,25 @@
 
 
     }
+      .card {
+         transition: all 0.25s ease ;
+        border-radius:16px;
+      } 
+      .card:hover {
+        trasnform:translateY(-6px);
+        vox-shadow: 0 15px 35 px rgba( 0 , 0 , 0 , 0 , 0.15);
+        
     </style>
     <title>Biography Login</title>
   </head>
   <body>
-    <fieldset class="dabba">
+    <div class="card">
       <h1 align="center" id="mainheading" class="title" glow">
-        the nabeel's first biography
+        THE NABEEL'S FIRST BIOGRAPHY 
       </h1>
 
       <h2 align="left" id="second-heading" class="details">
-        if you want to access this biography you first need to login on this page
+        this biography is the masterpiece for beginners because it is created by a beginner and it is one of the best website i have ever created yet
       </h2>
 
       <div class="box">
@@ -70,7 +76,7 @@
 
         <p id="result" align="center"></p>
       </div>
-    </fieldset>
+    </div>
 
     <script src="script.js">
     function login()=
